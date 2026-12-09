@@ -5,6 +5,9 @@ env: home
 
 repoURL: https://github.com/luversof/bluesky-argocd-applications.git
 targetRevision: develop
+# buildInfo-* (Jenkins 가 올리는 buildNumber) 가 있는 브랜치. develop 이력에 빌드 커밋이 쌓이지 않게 분리했다
+# 절차·Jenkins 설정: docs/runbooks/build-info-branch.md
+buildInfoRevision: build-info
 
 # 앱별 옵션 (생략하면 기본값)
 #   envs: [home, work]   이 앱을 등록할 PC. bluesky 는 생략하면 모든 PC, opensource 는 생략하면 등록 안 함. [] 는 둘 다 등록 안 함
