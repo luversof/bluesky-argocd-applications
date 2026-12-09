@@ -1,0 +1,6 @@
+apiVersion: v2
+name: gitea
+description: PC별 로컬 git (Jenkins buildNumber 저장소, docs/runbooks/buildinfo-gitea.md)
+type: application
+version: 0.1.0
+appVersion: "28"

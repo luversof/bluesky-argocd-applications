@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitea-deployment
+  labels:
+    app: gitea
+spec:
+  replicas: 1
+  # PVC가 ReadWriteOnce라 새 pod가 뜨기 전에 기존 pod를 내린다
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: gitea
+  template:
+    metadata:
+      labels:
+        app: gitea
+    spec:
+      # rootless 이미지는 uid 1000 으로 돈다. local-path 볼륨을 그 그룹이 쓸 수 있게 한다
+      securityContext:
+        fsGroup: 1000
+      containers:
+      - name: gitea
+        # 메이저만 고정한다 (latest 는 메이저가 바뀌며 깨질 수 있다)
+        image: gitea/gitea:28-rootless
+        ports:
+        - containerPort: 3000
+        env:
+        - name: GITEA__database__DB_TYPE
+          value: sqlite3
+        - name: GITEA__security__INSTALL_LOCK
+          value: "true"
+        - name: GITEA__server__DOMAIN
+          value: gitea.bluesky.local
+        - name: GITEA__server__ROOT_URL
+          value: https://gitea.bluesky.local/
+        - name: GITEA__server__DISABLE_SSH
+          value: "true"
+        - name: GITEA__service__DISABLE_REGISTRATION
+          value: "true"
+        # Jenkins 첫 push 가 repo 를 만든다. ArgoCD 가 자격증명 없이 읽도록 공개로 만든다
+        - name: GITEA__repository__ENABLE_PUSH_CREATE_USER
+          value: "true"
+        - name: GITEA__repository__DEFAULT_PUSH_CREATE_PRIVATE
+          value: "false"
+        readinessProbe:
+          httpGet:
+            path: /api/healthz
+            port: 3000
+        resources:
+          requests:
+            memory: '128Mi'
+          limits:
+            memory: '512Mi'
+        volumeMounts:
+        - name: gitea-data
+          mountPath: /var/lib/gitea
+        # app.ini (자동 생성되는 SECRET_KEY 등) 도 재시작 뒤 남게 같은 볼륨에 둔다
+        - name: gitea-data
+          mountPath: /etc/gitea
+          subPath: config
+      volumes:
+      # 9p(C:\, D:\) 마운트는 작은 파일 I/O가 느리고 SQLite 잠금이 불안해 VM 내부 local-path에 둔다
+      - name: gitea-data
+        persistentVolumeClaim:
+          claimName: gitea-data-local-pvc
