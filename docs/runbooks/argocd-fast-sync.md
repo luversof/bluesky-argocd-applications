@@ -14,8 +14,12 @@ git에 있는 것은 Jenkins의 ServiceAccount와 RBAC(`opensource/jenkins/templ
 대상 job은 `bluesky-project » bluesky-project ci develop update argocd manifest`와 `bluesky-cloud » bluesky-cloud ci develop update argocd manifest`다.
 
 1. Build Environment에서 "Use secret text(s) or file(s)"를 켜고 "Git Username and Password"를 추가한다. Credentials는 `githubcredential`이다.
-2. Execute shell 끝, `git commit ...` 다음 줄에 push 와 refresh 를 추가한다. 2026-12-10 부터 push 대상은 develop 이 아니라 `build-info` 브랜치다.
-   스크립트는 [build-info-branch.md](build-info-branch.md) 의 "Jenkins job 변경"을 따른다.
+2. Execute shell 끝, `git commit ...` 다음 줄에 아래를 추가한다.
+   ```sh
+   # push here (not Git Publisher) so the ArgoCD refresh below runs after the push
+   git push origin HEAD:develop
+   sh scripts/argocd-refresh.sh bluesky-api- bluesky-web-   # bluesky-cloud job 은 bluesky-cloud-
+   ```
 3. Post-build Actions의 Git Publisher를 지운다. Git Publisher는 shell 단계 뒤에 돌기 때문에, 그대로 두면 refresh가 push보다 먼저 실행된다.
 4. 주석은 ASCII로 쓴다. config.xml을 API로 올리면 한글이 깨져 500 오류가 난다.
 

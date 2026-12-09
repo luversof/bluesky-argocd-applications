@@ -15,22 +15,18 @@ spec:
     name: in-cluster
     namespace: default
   project: default
-  sources:
-    - path: bluesky-project_subchart
-      repoURL: {{ $root.Values.repoURL }}
-      targetRevision: {{ $root.Values.targetRevision }}
-      helm:
-        valueFiles:
-          - subchart/{{ .name }}/values.yaml
-          # buildNumber lives on the build-info branch so Jenkins commits stay off develop
-          - $build/bluesky-project_subchart/subchart_{{ $root.Values.env }}/buildInfo-{{ .buildInfo }}/values.yaml
-        {{- with .valuesObject }}
-        valuesObject:
-          {{- toYaml . | nindent 10 }}
-        {{- end }}
-    - repoURL: {{ $root.Values.repoURL }}
-      targetRevision: {{ $root.Values.buildInfoRevision }}
-      ref: build
+  source:
+    path: bluesky-project_subchart
+    repoURL: {{ $root.Values.repoURL }}
+    targetRevision: {{ $root.Values.targetRevision }}
+    helm:
+      valueFiles:
+        - subchart/{{ .name }}/values.yaml
+        - subchart_{{ $root.Values.env }}/buildInfo-{{ .buildInfo }}/values.yaml
+      {{- with .valuesObject }}
+      valuesObject:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
   syncPolicy:
     automated:
       prune: false
