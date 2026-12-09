@@ -82,8 +82,9 @@ opensource:
     envs: [home, work]
   - name: loki
     envs: [home, work]
+  # home 은 라즈베리 파이(192.168.0.25, HA OS)로 옮겼다. PC 설정 폴더는 되돌리기용으로 남김
   - name: home-assistant
-    envs: [home]
+    envs: []
   # 메이저 버전 목록과 고정 주소가 가리킬 버전(active)은 opensource/postgres/values.yaml 에 있다
   - name: postgres
     envs: [home, work]
