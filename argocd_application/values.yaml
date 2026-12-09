@@ -24,6 +24,11 @@ bluesky:
     buildInfo: bluesky-cloud
   - name: bluesky-cloud-gateway
     buildInfo: bluesky-cloud
+  # 설정 편집 화면(config-admin.cloud.bluesky.local)과 그 미리보기 계산기
+  - name: bluesky-cloud-config-admin
+    buildInfo: bluesky-cloud
+  - name: bluesky-boot-preview
+    buildInfo: bluesky-cloud
   - name: bluesky-api-blog
     buildInfo: bluesky-project
     envs: [home]

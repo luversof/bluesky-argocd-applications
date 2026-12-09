@@ -3,7 +3,9 @@ bluesky-api-bookkeeping
 bluesky-api-poe
 bluesky-api-stock
 bluesky-api-user
+bluesky-boot-preview
 bluesky-cloud-admin-server
+bluesky-cloud-config-admin
 bluesky-cloud-config-server
 bluesky-cloud-gateway
 bluesky-cloud-netflix-eureka-server-1

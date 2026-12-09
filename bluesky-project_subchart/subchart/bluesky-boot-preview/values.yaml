@@ -1,0 +1,9 @@
+bluesky-project:
+  # spring.application.name 이 되고, Eureka 에는 bluesky-boot-preview-service 로 올라간다(Config Admin 이 이 이름으로 찾는다).
+  # 지금은 최신 bluesky-boot 버전 하나. 버전을 늘리면 앱 이름을 bluesky-boot-preview-<버전> 으로 따로 둔다(bluesky-cloud docs/adr/0002).
+  nameOverride: bluesky-boot-preview
+  image:
+    artifactId: bluesky-boot-preview-runner
+  service:
+    port: 30106
+    nodePort: 30106
