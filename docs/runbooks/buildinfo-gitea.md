@@ -24,10 +24,9 @@ Jenkins "update argocd manifest" job 이 이미지 buildNumber 를 develop 에 �
 - 왜 같은 GitHub repo 의 다른 브랜치가 아닌가: ArgoCD(3.6.2 확인)는 한 앱 안에서 같은 repo 를 다른 revision 으로 `$ref` 참조하지 못한다
   (`cannot reference a different revision of the same repository`). URL 표기를 바꿔도 정규화돼서 막힌다.
 
-work PC 는 2026-12-10 1~4 를 마쳤다. home PC 는 아직이다.
+두 PC 모두 2026-12-10 에 1~4 를 마쳤다. 새로 구성하는 PC(Rancher Desktop 초기화 포함)는 다시 해야 한다.
 
-develop 템플릿은 두 PC 에 함께 적용된다. **아래 1~4 를 하기 전의 PC 는 bluesky 앱이 `Unknown` 이 되어 배포가 멈춘다**
-(떠 있는 pod 는 그대로). 그래서 새 PC 는 develop 을 받기 전에, 기존 PC 는 되도록 같은 날 한다.
+**1~4 를 하기 전의 PC 는 bluesky 앱이 `Unknown` 이 되어 배포가 멈춘다** (떠 있는 pod 는 그대로).
 
 ## 1. gitea 계정과 토큰 (사람이 한다)
 
@@ -89,6 +88,9 @@ API 로 바꿀 때: `config.xml` GET → 위 두 곳 치환 → 같은 세션 �
 ```sh
 kubectl get deploy -A -o custom-columns=N:.metadata.name,IMG:.spec.template.spec.containers[0].image | grep -E 'bluesky-(api-stock|cloud-gateway)'
 ```
+
+다른 PC 에서 새로 추가된 앱은 이 PC 의 zot 에 이미지가 없어 seed 번호로 `ImagePullBackOff` 가 난다.
+그 앱의 ci job(예: `bluesky-cloud ci develop`)을 한 번 돌리면 새 번호로 이미지가 올라가고 배포된다.
 
 확인: 웹 UI 또는 `git ls-remote http://gitea-service.opensource:3000/luversof/bluesky-buildinfo.git` (클러스터 안),
 ArgoCD 에서 bluesky 앱이 `Synced` 이고 condition 이 없다.
