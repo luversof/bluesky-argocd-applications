@@ -58,7 +58,7 @@ Jenkins 관리 > Credentials > System > Global credentials > Add Credentials
 
 1. 소스 코드 관리는 그대로 둔다 (GitHub develop, `githubcredential`). `scripts/argocd-refresh.sh` 를 쓰려고 받는다. GitHub 에는 더 push 하지 않는다.
 2. Build Environment 의 "Git Username and Password" Credentials 를 `githubcredential` 에서 2 의 credential 로 바꾼다.
-3. Execute shell 전체를 아래로 바꾼다. bluesky-cloud job 은 `targetbuildInfo="buildInfo-bluesky-cloud"`, 마지막 줄 인자 `bluesky-cloud-`.
+3. Execute shell 전체를 아래로 바꾼다. bluesky-cloud job 은 `targetbuildInfo="buildInfo-bluesky-cloud"`, 마지막 줄 인자 `bluesky-cloud- bluesky-boot-`.
    ```sh
    echo ${imageBuildNumber}
 
