@@ -35,11 +35,10 @@ data:
       relabel_configs:
       - target_label: namespace
         replacement: argocd
-    # 파드·컨테이너별 CPU·메모리·디스크 I/O (kubelet cAdvisor, API server proxy 경유. ClusterRole 의 nodes/proxy 가 필요)
-    # 다 받으면 약 8,600 series(기존 전체의 +60%)라 대시보드에 쓰는 지표만 남긴다 (약 1,100 series)
-    - job_name: kubernetes-cadvisor
+    # 파드·컨테이너별 CPU·메모리 (kubectl top 과 같은 kubelet /metrics/resource, API server proxy 경유. ClusterRole 의 nodes/proxy 가 필요)
+    # /metrics/cadvisor 는 이 클러스터(docker 런타임)에서 pod·namespace 라벨이 비어 쓰지 않는다. 약 430 series
+    - job_name: kubernetes-resource
       scheme: https
-      metrics_path: /metrics/cadvisor
       authorization:
         credentials_file: /var/run/secrets/kubernetes.io/serviceaccount/token
       tls_config:
@@ -51,13 +50,9 @@ data:
         replacement: kubernetes.default.svc:443
       - source_labels: [__meta_kubernetes_node_name]
         target_label: __metrics_path__
-        replacement: /api/v1/nodes/$1/proxy/metrics/cadvisor
+        replacement: /api/v1/nodes/$1/proxy/metrics/resource
       - source_labels: [__meta_kubernetes_node_name]
         target_label: node
-      metric_relabel_configs:
-      - source_labels: [__name__]
-        action: keep
-        regex: container_(cpu_usage_seconds_total|cpu_cfs_throttled_periods_total|memory_working_set_bytes|memory_rss|spec_memory_limit_bytes|oom_events_total|network_(receive|transmit)_bytes_total|fs_(reads|writes)_bytes_total)
     - job_name: bluesky-spring-job
       metrics_path: /actuator/prometheus
       kubernetes_sd_configs:
