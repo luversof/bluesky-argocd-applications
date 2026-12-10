@@ -1,10 +1,11 @@
 # PC 구분값. 루트 앱(bootstrap/root-home.yaml, root-work.yaml)의 helm parameter 로 덮어쓴다.
-#   home: subchart_home/buildInfo-*, values-home.yaml
-#   work: subchart_work/buildInfo-*, values-work.yaml
+#   opensource 앱의 values-<env>.yaml 을 고른다 (buildNumber 는 PC별 gitea 라 env 로 나누지 않는다)
 env: home
 
 repoURL: https://github.com/luversof/bluesky-argocd-applications.git
 targetRevision: develop
+# Jenkins 가 buildNumber 를 커밋하는 PC별 로컬 gitea repo (opensource/gitea, docs/runbooks/buildinfo-gitea.md)
+buildInfoRepoURL: http://gitea-service.opensource:3000/luversof/bluesky-buildinfo.git
 
 # 앱별 옵션 (생략하면 기본값)
 #   envs: [home, work]   이 앱을 등록할 PC. bluesky 는 생략하면 모든 PC, opensource 는 생략하면 등록 안 함. [] 는 둘 다 등록 안 함

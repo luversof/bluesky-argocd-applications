@@ -15,18 +15,22 @@ spec:
     name: in-cluster
     namespace: default
   project: default
-  source:
-    path: bluesky-project_subchart
-    repoURL: {{ $root.Values.repoURL }}
-    targetRevision: {{ $root.Values.targetRevision }}
-    helm:
-      valueFiles:
-        - subchart/{{ .name }}/values.yaml
-        - subchart_{{ $root.Values.env }}/buildInfo-{{ .buildInfo }}/values.yaml
-      {{- with .valuesObject }}
-      valuesObject:
-        {{- toYaml . | nindent 8 }}
-      {{- end }}
+  sources:
+    - path: bluesky-project_subchart
+      repoURL: {{ $root.Values.repoURL }}
+      targetRevision: {{ $root.Values.targetRevision }}
+      helm:
+        valueFiles:
+          - subchart/{{ .name }}/values.yaml
+          # buildNumber 는 PC별 로컬 gitea 에 있다 (develop 이력에 빌드 커밋이 쌓이지 않게)
+          - $build/buildInfo-{{ .buildInfo }}/values.yaml
+        {{- with .valuesObject }}
+        valuesObject:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+    - repoURL: {{ $root.Values.buildInfoRepoURL }}
+      targetRevision: main
+      ref: build
   syncPolicy:
     automated:
       prune: false

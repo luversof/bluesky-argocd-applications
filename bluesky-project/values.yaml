@@ -4,10 +4,11 @@
 springProfilesActive: k8sdev
 
 image:
-  host:
-  artifactId: 
-  buildVersion: 
-  buildNumber: 
+  host: zot.bluesky.local:5000
+  artifactId:
+  buildVersion: 0.0.1-SNAPSHOT
+  # PC별 로컬 gitea 의 buildInfo-*/values.yaml 이 채운다 (docs/runbooks/buildinfo-gitea.md)
+  buildNumber:
   
 nameOverride: ""
   

@@ -13,13 +13,10 @@ git에 있는 것은 Jenkins의 ServiceAccount와 RBAC(`opensource/jenkins/templ
 
 대상 job은 `bluesky-project » bluesky-project ci develop update argocd manifest`와 `bluesky-cloud » bluesky-cloud ci develop update argocd manifest`다.
 
-1. Build Environment에서 "Use secret text(s) or file(s)"를 켜고 "Git Username and Password"를 추가한다. Credentials는 `githubcredential`이다.
-2. Execute shell 끝, `git commit ...` 다음 줄에 아래를 추가한다.
-   ```sh
-   # push here (not Git Publisher) so the ArgoCD refresh below runs after the push
-   git push origin HEAD:develop
-   sh scripts/argocd-refresh.sh bluesky-api- bluesky-web-   # bluesky-cloud job 은 bluesky-cloud-
-   ```
+2026-12-10 부터 buildNumber 는 GitHub 이 아니라 PC별 gitea 에 push 한다. 1·2 는 [buildinfo-gitea.md](buildinfo-gitea.md) 의 "Jenkins job" 절차로 대신한다.
+
+1. Build Environment에서 "Use secret text(s) or file(s)"를 켜고 "Git Username and Password"를 추가한다. Credentials는 gitea 토큰 credential이다.
+2. Execute shell 은 push 직후 `sh scripts/argocd-refresh.sh ...` 를 부른다 (buildinfo-gitea.md 의 스크립트 마지막 줄).
 3. Post-build Actions의 Git Publisher를 지운다. Git Publisher는 shell 단계 뒤에 돌기 때문에, 그대로 두면 refresh가 push보다 먼저 실행된다.
 4. 주석은 ASCII로 쓴다. config.xml을 API로 올리면 한글이 깨져 500 오류가 난다.
 
