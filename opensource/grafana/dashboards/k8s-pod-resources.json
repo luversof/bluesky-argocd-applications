@@ -31,35 +31,39 @@
   "panels": [
     {
       "type": "stat",
+      "options": { "colorMode": "none", "graphMode": "area" },
       "title": "노드 CPU 사용 (core)",
       "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
       "targets": [{ "refId": "A", "expr": "sum(rate(node_cpu_usage_seconds_total{job=\"kubernetes-resource\"}[2m]))" }],
-      "fieldConfig": { "defaults": { "unit": "none", "decimals": 2 } }
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 2, "color": { "mode": "fixed", "fixedColor": "blue" } } }
     },
     {
       "type": "stat",
+      "options": { "colorMode": "none", "graphMode": "area" },
       "title": "노드 메모리 사용",
       "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
       "targets": [{ "refId": "A", "expr": "sum(node_memory_working_set_bytes{job=\"kubernetes-resource\"})" }],
-      "fieldConfig": { "defaults": { "unit": "bytes" } }
+      "fieldConfig": { "defaults": { "unit": "bytes", "color": { "mode": "fixed", "fixedColor": "blue" } } }
     },
     {
       "type": "stat",
+      "options": { "colorMode": "none", "graphMode": "area" },
       "title": "선택 namespace 파드 메모리 합",
       "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
       "targets": [{ "refId": "A", "expr": "sum(pod_memory_working_set_bytes{namespace=~\"$namespace\"})" }],
-      "fieldConfig": { "defaults": { "unit": "bytes" } }
+      "fieldConfig": { "defaults": { "unit": "bytes", "color": { "mode": "fixed", "fixedColor": "blue" } } }
     },
     {
       "type": "stat",
+      "options": { "colorMode": "none", "graphMode": "area" },
       "title": "선택 namespace 파드 CPU 합 (core)",
       "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
       "datasource": { "type": "prometheus", "uid": "${datasource}" },
       "targets": [{ "refId": "A", "expr": "sum(rate(pod_cpu_usage_seconds_total{namespace=~\"$namespace\"}[2m]))" }],
-      "fieldConfig": { "defaults": { "unit": "none", "decimals": 2 } }
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 2, "color": { "mode": "fixed", "fixedColor": "blue" } } }
     },
     {
       "type": "timeseries",
