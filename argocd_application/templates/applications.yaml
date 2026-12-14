@@ -55,6 +55,8 @@ spec:
     repoURL: {{ $root.Values.repoURL }}
     targetRevision: {{ $root.Values.targetRevision }}
     helm:
+      # PC별 설정이 없는 차트는 values-<env>.yaml 을 두지 않는다
+      ignoreMissingValueFiles: true
       valueFiles:
         - values-{{ $root.Values.env }}.yaml
       {{- with .valuesObject }}

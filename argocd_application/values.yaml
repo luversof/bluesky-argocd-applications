@@ -53,7 +53,7 @@ bluesky:
   - name: bluesky-web-dynamiccrud2
     buildInfo: bluesky-project
 
-# opensource/<name> 차트를 쓰는 앱. values-<env>.yaml 을 쓴다
+# opensource/<name> 차트를 쓰는 앱. values-<env>.yaml 이 있으면 쓴다 (PC별 설정이 없으면 파일을 두지 않는다)
 # 오픈소스는 PC마다 설치한 것만 다르므로 envs 를 반드시 적는다. envs 가 없거나 비어 있으면 어느 PC에도 등록하지 않는다.
 # 실제로 설치된 PC만 넣는다. 목록에 env 를 넣으면 그 PC에 루트 앱이 sync 될 때 새로 설치된다.
 opensource:
