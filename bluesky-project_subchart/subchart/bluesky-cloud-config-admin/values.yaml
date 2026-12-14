@@ -11,10 +11,6 @@ bluesky-project:
     - apiGroups: [""]
       resources: [pods]
       verbs: [list]
-  env:
-    # 반영 이력 시각을 한국 시간으로 보인다. 컨테이너 기본(UTC)이면 9시간 밀린다.
-    - name: TZ
-      value: Asia/Seoul
   ingress:
     enabled: true
     # *.cloud.bluesky.local 은 gateway 가 받지만, 호스트를 콕 집은 규칙이 와일드카드보다 먼저 맞는다.
