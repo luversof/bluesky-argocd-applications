@@ -15,8 +15,8 @@ bluesky-web-apidocs
 bluesky-web-dynamiccrud2
 bluesky-web-gate
 bluesky-web-user
+gitea
 grafana
-home-assistant
 jenkins
 loki
 mariadb

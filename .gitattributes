@@ -1,0 +1,2 @@
+# check-apps.sh 가 LF 로 렌더 결과와 비교한다. autocrlf 로 CRLF 가 되면 모든 줄이 달라 보인다
+scripts/apps-*.txt text eol=lf
