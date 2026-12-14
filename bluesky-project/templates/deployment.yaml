@@ -14,6 +14,9 @@ spec:
       labels:
         app: {{ include "bluesky-project.name" . }}
     spec:
+      {{- if .Values.serviceAccount.rules }}
+      serviceAccountName: {{ include "bluesky-project.name" . }}
+      {{- end }}
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}

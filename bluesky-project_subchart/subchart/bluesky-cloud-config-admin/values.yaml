@@ -5,6 +5,12 @@ bluesky-project:
   service:
     port: 30105
     nodePort: 30105
+  # Pod 화면 · 미리보기 Runner 찾기가 k8s API 로 모든 namespace 의 Pod 목록을 읽는다(kubernetes-client)
+  serviceAccount:
+    rules:
+    - apiGroups: [""]
+      resources: [pods]
+      verbs: [list]
   env:
     # 반영 이력 시각을 한국 시간으로 보인다. 컨테이너 기본(UTC)이면 9시간 밀린다.
     - name: TZ

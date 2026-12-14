@@ -1,0 +1,35 @@
+{{- /* serviceAccount.rules 를 준 앱만 전용 ServiceAccount 와 그 권한을 갖는다. 없으면 namespace 의 default SA 를 쓴다 */}}
+{{- with .Values.serviceAccount.rules }}
+{{- $name := include "bluesky-project.name" $ }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    app: {{ $name }}
+  name: {{ $name }}
+---
+# 모든 namespace 를 읽을 수 있게 ClusterRole 로 준다
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app: {{ $name }}
+  name: {{ $name }}
+rules:
+  {{- toYaml . | nindent 2 }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  labels:
+    app: {{ $name }}
+  name: {{ $name }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ $name }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ $name }}
+    namespace: {{ $.Release.Namespace }}
+{{- end }}

@@ -42,6 +42,10 @@ volumeMounts: []
 volumes: []
 initContainers: []
 
+# k8s API 를 부르는 앱만: rules 를 주면 앱 이름의 ServiceAccount · ClusterRole · ClusterRoleBinding 을 만들어 쓴다
+serviceAccount:
+  rules: []
+
 ingress:
   enabled: false
 
