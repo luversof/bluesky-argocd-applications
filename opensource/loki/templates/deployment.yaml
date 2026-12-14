@@ -35,10 +35,10 @@ spec:
         - /bin/sh
         - -c
         - |
-          # Wait for seaweedfs to be ready
-          sleep 5
-          # Ignore error if bucket already exists
-          aws --endpoint-url http://seaweedfs-service:8333 s3 mb s3://loki || true
+          # seaweedfs 가 늦게 뜨면(PC 재시작 · 리셋 뒤 동시 기동) 버킷이 생길 때까지 다시 시도한다.
+          # 한 번 시도하고 넘기면 loki 가 버킷 없이 떠서 Running 인 채 로그를 버린다.
+          until aws --endpoint-url http://seaweedfs-service:8333 s3api head-bucket --bucket loki 2>/dev/null \
+            || aws --endpoint-url http://seaweedfs-service:8333 s3 mb s3://loki; do sleep 3; done
       containers:
       - name: loki
         image: grafana/loki:latest
