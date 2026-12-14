@@ -1,5 +1,10 @@
 bluesky-project:
   nameOverride: bluesky-api-bookkeeping
+  # 달을 지정하지 않은 화면의 "이번 달"은 JVM 기본 타임존의 오늘로 정한다(StatsService).
+  # 컨테이너 기본은 UTC 라 KST 0~9시에는 달 경계에서 지난달이 나왔다.
+  env:
+    - name: TZ
+      value: Asia/Seoul
   image:
     artifactId: bluesky-api-bookkeeping
   service:
