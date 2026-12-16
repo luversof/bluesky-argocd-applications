@@ -6,11 +6,24 @@
 {{- range .Values.ingress.hosts }}
 {{- if .redirectHttps }}{{ $https = append $https . }}{{ else }}{{ $plain = append $plain . }}{{ end }}
 {{- end }}
+{{- $retry := printf "%s-%s-retry@kubernetescrd" .Release.Namespace $name }}
+# 배포로 내려가는 pod 에 연결하지 못하면 다른 pod 로 다시 보낸다. POST 는 다시 보내지 않는다(retryNonIdempotentMethod 기본값 false).
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ $name }}-retry
+spec:
+  retry:
+    attempts: 3
+    initialInterval: 100ms
 {{- if $plain }}
+---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: {{ $name }}-ingress
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: {{ $retry }}
 spec:
   tls:
   - secretName: tls-secret
@@ -48,7 +61,7 @@ kind: Ingress
 metadata:
   name: {{ $name }}-https-ingress
   annotations:
-    traefik.ingress.kubernetes.io/router.middlewares: {{ .Release.Namespace }}-{{ $name }}-redirect-https@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: {{ .Release.Namespace }}-{{ $name }}-redirect-https@kubernetescrd,{{ $retry }}
 spec:
   tls:
   - secretName: tls-secret
