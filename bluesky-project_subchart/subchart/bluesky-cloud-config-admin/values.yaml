@@ -11,6 +11,11 @@ bluesky-project:
     - apiGroups: [""]
       resources: [pods]
       verbs: [list]
+    # Pod 화면의 앱 재시작(rollout restart)
+    namespaceRules:
+    - apiGroups: [apps]
+      resources: [deployments]
+      verbs: [get, patch]
   ingress:
     enabled: true
     # *.cloud.bluesky.local 은 gateway 가 받지만, 호스트를 콕 집은 규칙이 와일드카드보다 먼저 맞는다.
