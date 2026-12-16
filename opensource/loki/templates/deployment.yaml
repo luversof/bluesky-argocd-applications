@@ -16,6 +16,9 @@ spec:
     metadata:
       labels:
         app: loki
+      annotations:
+        # 설정이 바뀌면 pod 를 다시 띄운다
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
     spec:
       securityContext:
         runAsUser: 0
@@ -50,8 +53,9 @@ spec:
         volumeMounts:
         - name: loki-config
           mountPath: /etc/loki
+        # path_prefix 와 같아야 한다. 다르면 아직 S3 로 보내지 않은 로그(WAL)가 컨테이너와 함께 사라진다
         - name: loki-data
-          mountPath: /data
+          mountPath: /loki
       volumes:
       - name: loki-config
         configMap:
@@ -61,4 +65,4 @@ spec:
             path: loki.yaml
       - name: loki-data
         persistentVolumeClaim:
-          claimName: loki-data-pvc
+          claimName: loki-data-local-pvc

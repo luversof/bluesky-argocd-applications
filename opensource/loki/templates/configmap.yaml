@@ -23,6 +23,12 @@ data:
       ring:
         kvstore:
           store: inmemory
+    # 30일이 지난 로그를 지운다. 지우는 일은 compactor 가 한다
+    limits_config:
+      retention_period: 720h
+    compactor:
+      retention_enabled: true
+      delete_request_store: s3
     schema_config:
       configs:
       - from: 2024-12-10
