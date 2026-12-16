@@ -6,6 +6,8 @@ metadata:
   name: {{ include "bluesky-project.name" . }}-deployment
 spec:
   replicas: {{ .Values.replicaCount }}
+  # 새 pod 가 Ready 가 되고 10초 뒤에 이전 pod 를 내린다. 그 사이 새 주소가 호출하는 앱의 eureka · LoadBalancer 캐시(5초 + 5초)에 퍼진다.
+  minReadySeconds: 10
   selector:
     matchLabels:
       app: {{ include "bluesky-project.name" . }}
