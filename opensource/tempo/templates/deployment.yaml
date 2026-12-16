@@ -12,6 +12,9 @@ spec:
     metadata:
       labels:
         app: tempo
+      annotations:
+        # 설정이 바뀌면 pod 를 다시 띄운다
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
     spec:
       initContainers:
         # seaweedfs 는 버킷을 자동 생성하지 않으므로 기동 전에 만들어 준다.

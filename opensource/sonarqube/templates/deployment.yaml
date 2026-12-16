@@ -16,6 +16,9 @@ spec:
     metadata:
       labels:
         app: sonarqube
+      annotations:
+        # 설정이 바뀌면 pod 를 다시 띄운다
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
     spec:
       securityContext:
         fsGroup: 0
