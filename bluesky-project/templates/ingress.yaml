@@ -14,7 +14,8 @@ metadata:
   name: {{ $name }}-retry
 spec:
   retry:
-    attempts: 3
+    # Service 에서 그 pod 가 빠지기까지 1초쯤 걸린다. 간격은 최대 initialInterval 의 2배다
+    attempts: 8
     initialInterval: 100ms
 {{- if $plain }}
 ---
