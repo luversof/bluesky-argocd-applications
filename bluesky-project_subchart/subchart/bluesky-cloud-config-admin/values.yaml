@@ -11,7 +11,7 @@ bluesky-project:
     - apiGroups: [""]
       resources: [pods]
       verbs: [list]
-    # Pod 화면의 앱 재시작(rollout restart)
+    # 서비스 현황의 재시작(rollout restart)
     namespaceRules:
     - apiGroups: [apps]
       resources: [deployments]
