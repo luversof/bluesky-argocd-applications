@@ -32,9 +32,16 @@ readinessProbe:
   periodSeconds: 10
   failureThreshold: 5
   
+# 상한이 없으면 JVM 이 노드 메모리의 25%(약 8GB)까지 힙을 늘린다. 15일 최대 사용량은 poe 를 빼고 621Mi 였다(2026-12)
+# 1792Mi 보다 작게 주면 JVM 이 G1 대신 SerialGC 를 고른다
 resources:
   requests:
     cpu: 20m
+    memory: 256Mi
+  limits:
+    memory: 2Gi
+# 힙 상한(limits.memory 의 %). 나머지는 메타스페이스 · 스레드 · 자식 프로세스 몫이다
+maxRAMPercentage: 50
 
 # 컨테이너 env / 볼륨 / initContainer passthrough (필요한 앱만 서브차트 values 에서 지정)
 env: []

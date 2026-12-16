@@ -43,6 +43,8 @@ spec:
             # (bookkeeping 의 이번 달, stock 의 거래일, 화면의 datetime-local 해석 등)이 KST 0~9시에 하루 밀린다.
             - name: TZ
               value: Asia/Seoul
+            - name: JDK_JAVA_OPTIONS
+              value: '-XX:MaxRAMPercentage={{ .Values.maxRAMPercentage }}'
             {{- with .Values.env }}
             {{- toYaml . | nindent 12 }}
             {{- end }}

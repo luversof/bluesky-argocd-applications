@@ -5,6 +5,11 @@ bluesky-project:
   service:
     port: 30135
     nodePort: 30135
+  # 엔진(luajit)과 데이터 갱신(node)이 같은 컨테이너에서 돌아 다른 앱보다 많이 쓴다(15일 최대 2.3Gi, 2026-12)
+  resources:
+    limits:
+      memory: 6Gi
+  maxRAMPercentage: 25
 
   # ── PoE 엔진 런타임 구성 (별도 base 이미지 없음 — 전부 여기서 관리) ─────────────
   # 앱 이미지는 다른 서비스와 동일한 표준 jib 이미지(temurin-alpine + jar + tools/poe-pob).
