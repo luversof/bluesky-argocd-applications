@@ -72,9 +72,9 @@ bluesky-project:
   volumeMounts:
     - name: poe-data
       mountPath: /usr/local/app/.poe-gamedata
+    # 쓰기 가능 — 데이터 갱신이 새로 받은 PoB 소스를 이 복사본에 맞춘다(PobSourceMirror). 읽기 전용이면 갱신이 실패한다
     - name: poe-rt
       mountPath: /opt/poe-rt
-      readOnly: true
   volumes:
     - name: poe-data
       hostPath:
