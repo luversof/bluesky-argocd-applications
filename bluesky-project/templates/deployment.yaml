@@ -45,13 +45,19 @@ spec:
               value: Asia/Seoul
             - name: JDK_JAVA_OPTIONS
               value: '-XX:MaxRAMPercentage={{ .Values.maxRAMPercentage }}'
+            # bluesky-boot-crypto 키. 아래 bluesky-crypto Secret 을 키별 파일로 마운트한 디렉터리를 읽는다.
+            - name: BLUESKY_BOOT_CRYPTO_CONFIG
+              value: /etc/bluesky-crypto
             {{- with .Values.env }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
-          {{- with .Values.volumeMounts }}
           volumeMounts:
+            - name: bluesky-crypto
+              mountPath: /etc/bluesky-crypto
+              readOnly: true
+            {{- with .Values.volumeMounts }}
             {{- toYaml . | nindent 12 }}
-          {{- end }}
+            {{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           livenessProbe:
@@ -61,7 +67,12 @@ spec:
           ports:
             - name : http
               containerPort: {{ .Values.service.port }}
-      {{- with .Values.volumes }}
       volumes:
+        # 이 repo 는 공개라 Secret 은 git 에 두지 않고 클러스터마다 kubectl 로 만든다(bluesky-boot-crypto README).
+        # 없으면 pod 가 ContainerCreating 에 멈춘다.
+        - name: bluesky-crypto
+          secret:
+            secretName: bluesky-crypto
+        {{- with .Values.volumes }}
         {{- toYaml . | nindent 8 }}
-      {{- end }}
+        {{- end }}
