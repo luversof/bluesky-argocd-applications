@@ -45,28 +45,10 @@ spec:
           ports:
             - containerPort: 3100
               name: prom-metrics
-            - containerPort: 6831
-              name: jaeger-thrift-c
-              protocol: UDP
-            - containerPort: 6832
-              name: jaeger-thrift-b
-              protocol: UDP
-            - containerPort: 14268
-              name: jaeger-thrift-h
-            - containerPort: 14250
-              name: jaeger-grpc
-            - containerPort: 9411
-              name: zipkin
-            - containerPort: 55680
-              name: otlp-legacy
-            - containerPort: 55681
-              name: otlp-httplegacy
             - containerPort: 4317
               name: otlp-grpc
             - containerPort: 4318
               name: otlp-http
-            - containerPort: 55678
-              name: opencensus
           volumeMounts:
             - name: tempo-config
               mountPath: /conf

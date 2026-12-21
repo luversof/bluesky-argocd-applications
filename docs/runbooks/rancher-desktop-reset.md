@@ -7,7 +7,7 @@ ArgoCD 만 설치해서는 돌아오지 않는다. DB 와 이미지가 클러스
 
 | 남는다 (Windows 디스크) | 지워진다, 백업 있음 | 지워진다, 백업 없음 |
 | --- | --- | --- |
-| Jenkins(설정·job·credential), Grafana, Redis, RabbitMQ, PoE 데이터, Windows hosts | postgres, mariadb, mssql, mongo, Reposilite 설정·계정 | bluesky 라이브러리 jar, zot 이미지, gitea, Loki 로그, Tempo 추적, Prometheus 지표 |
+| Jenkins(설정·job·credential), Grafana, Redis, PoE 데이터, Windows hosts | postgres, mariadb, mssql, mongo, Reposilite 설정·계정 | bluesky 라이브러리 jar, zot 이미지, gitea, Loki 로그, Tempo 추적, Prometheus 지표 |
 
 SonarQube 는 postgres 에서 돌아온다(검색 색인은 스스로 다시 만든다).
 

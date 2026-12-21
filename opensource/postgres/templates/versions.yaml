@@ -66,8 +66,8 @@ spec:
         app: postgres-{{ .major }}
         postgres-major: "{{ .major }}"
     spec:
-      # SIGTERM(smart shutdown) 대기 중 SIGKILL 로 강제 종료되면 통계가 유실돼 쿼리 플랜이 망가진다.
-      # preStop 에서 fast shutdown 으로 정상 종료시킨다.
+      # 이미지의 STOPSIGNAL 이 SIGINT(fast shutdown)라 preStop 없이도 정상 종료한다. 끝나기 전에 SIGKILL 되면
+      # 통계가 유실돼 쿼리 플랜이 망가지므로 기다리는 시간을 늘린다.
       terminationGracePeriodSeconds: 120
       containers:
       - name: postgres
@@ -76,13 +76,6 @@ spec:
         args: ["-c", "max_connections={{ .maxConnections | default 200 }}"]
         ports:
         - containerPort: 5432
-        lifecycle:
-          preStop:
-            exec:
-              command:
-                - /bin/sh
-                - -c
-                - 'pg_ctl -D "$PGDATA" -m fast -w -t 110 stop'
         env:
         - name: POSTGRES_USER
           valueFrom:

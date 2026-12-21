@@ -24,6 +24,9 @@ data:
         exclude:
           # 자기 자신의 로그를 다시 수집해 무한 루프가 생기는 것을 막는다.
           - /var/log/pods/*_opentelemetry-collector-*_*/*/*.log
+        # 읽은 위치를 남겨, collector 가 꺼져 있던 동안(PC 재시작 등) 쌓인 로그도 이어 읽는다
+        storage: file_storage
+        # 저장된 위치가 없는 첫 실행에만 적용된다
         start_at: end
         include_file_path: true
         operators:
@@ -63,10 +66,10 @@ data:
           insecure: true
       otlphttp:
         endpoint: http://loki-service.opensource.svc.cluster.local:3100/otlp
-      debug:
-        verbosity: normal
 
     extensions:
+      file_storage:
+        directory: /var/lib/otelcol
       health_check:
         endpoint: ${env:MY_POD_IP}:13133
       pprof:
@@ -75,12 +78,12 @@ data:
         endpoint: ${env:MY_POD_IP}:55679
 
     service:
-      extensions: [health_check, pprof, zpages]
+      extensions: [file_storage, health_check, pprof, zpages]
       pipelines:
         traces:
           receivers: [otlp]
           processors: [batch]
-          exporters: [debug, otlp]
+          exporters: [otlp]
         logs:
           receivers: [filelog]
           processors: [k8sattributes, batch]

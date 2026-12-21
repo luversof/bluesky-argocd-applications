@@ -24,7 +24,6 @@ mssql
 opentelemetry-collector
 postgres
 prometheus
-rabbitmq
 redis
 reposilite
 seaweedfs

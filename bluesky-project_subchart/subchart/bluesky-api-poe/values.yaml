@@ -13,29 +13,25 @@ bluesky-project:
 
   # ── PoE 엔진 런타임 구성 (별도 base 이미지 없음 — 전부 여기서 관리) ─────────────
   # 앱 이미지는 다른 서비스와 동일한 표준 jib 이미지(temurin-alpine + jar + tools/poe-pob).
-  # PoB 계산 엔진에 필요한 LuaJIT 런타임은 initContainer 가 pod 기동 시 emptyDir 로 준비한다.
-  #  - initContainer 는 앱 컨테이너와 파일시스템이 분리되어 "설치"가 불가 → 필요한 파일만 emptyDir 로 복사
-  #  - luajit 실행에 필요한 파일 4개: luajit / libluajit-5.1.so.2 / libgcc_s.so.1 / lua-utf8.so
-  #    (lua-utf8 native 모듈은 PoB 필수. temurin 이미지엔 libgcc 도 없어 함께 복사)
+  #  - PoB 계산에 필요한 luajit 과 lua-utf8 모듈은 아래 command 의 apk 가 앱 컨테이너에 설치한다
   #  - PoB 소스는 hostPath(.poe-gamedata/poe1/work/pob-src)에 있지만 /mnt/c(9p)는 소파일 다량 읽기가 느려
-  #    워커 기동이 수십 초씩 걸리므로 emptyDir 로 1회 복사해 로컬 디스크 속도로 읽게 한다(.git 제외)
+  #    워커 기동이 수십 초씩 걸리므로 initContainer 가 emptyDir 로 1회 복사해 로컬 디스크 속도로 읽게 한다(.git 제외)
+  #  - 새 PC 처럼 소스가 아직 없으면 빈 폴더로 띄운다. 소스는 이 앱의 '데이터 갱신' 이 받는다
   # 게임 데이터(JSON/icons)는 Windows 호스트의 ~/.poe-gamedata 를 hostPath 로 직접 마운트(Rancher Desktop/WSL2 = /mnt/c).
   initContainers:
     - name: poe-runtime
-      image: alpine:3.20
+      image: busybox
       command:
         - sh
         - -c
         - |
-          set -e
-          apk add --no-cache luajit lua5.1-luautf8 rsync
-          mkdir -p /rt/bin /rt/lib /rt/lua
-          cp /usr/bin/luajit /rt/bin/
-          cp /usr/lib/libluajit-5.1.so.2 /usr/lib/libgcc_s.so.1 /rt/lib/
-          cp /usr/lib/lua/5.1/lua-utf8.so /rt/lua/
-          rsync -a --delete --exclude=.git /host-data/poe1/work/pob-src/ /rt/pob-src/
-          rsync -a --delete --exclude=.git /host-data/poe2/work/pob2-src/ /rt/pob2-src/
-          echo "poe runtime ready: $(/rt/bin/luajit -v 2>&1)"
+          set -eu -o pipefail
+          copy() {
+            rm -rf "$2" && mkdir -p "$2"
+            if [ -d "$1" ]; then tar -C "$1" --exclude=.git -cf - . | tar -C "$2" -xf -; fi
+          }
+          copy /host-data/poe1/work/pob-src /rt/pob-src
+          copy /host-data/poe2/work/pob2-src /rt/pob2-src
       volumeMounts:
         - name: poe-rt
           mountPath: /rt
@@ -48,10 +44,9 @@ bluesky-project:
   command:
     - sh
     - -c
-    - apk add --no-cache nodejs npm imagemagick imagemagick-webp git luajit && exec java -cp @/app/jib-classpath-file @/app/jib-main-class-file "$@"
+    - apk add --no-cache nodejs npm imagemagick imagemagick-webp git luajit lua5.1-luautf8 && exec java -cp @/app/jib-classpath-file @/app/jib-main-class-file "$@"
     - sh
   # @Value("${poe.*}") 의 env relaxed binding: 점/대시 → '_' (대시 제거형 POE_DATADIR 는 안 붙음)
-  # LD_LIBRARY_PATH/LUA_CPATH 는 JVM(ProcessBuilder) 이 luajit 자식 프로세스에 그대로 상속시킨다.
   env:
     # 갱신 스크립트는 os.homedir()/.poe-gamedata 에 쓴다 → 마운트 위치의 부모로 맞춘다(JVM 의 user.home 은 이 값과 무관)
     - name: HOME
@@ -68,12 +63,6 @@ bluesky-project:
     # 갱신 스크립트(calibrate · seeds 등)가 엔진 API 를 부를 주소 — 기본값은 로컬 개발 서버(https://localhost:40135)
     - name: POE_API_BASE
       value: http://localhost:30135
-    - name: POE_POB_LUAJIT_PATH
-      value: /opt/poe-rt/bin/luajit
-    - name: LD_LIBRARY_PATH
-      value: /opt/poe-rt/lib
-    - name: LUA_CPATH
-      value: ./?.so;/opt/poe-rt/lua/?.so
   volumeMounts:
     - name: poe-data
       mountPath: /usr/local/app/.poe-gamedata

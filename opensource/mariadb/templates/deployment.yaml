@@ -41,5 +41,3 @@ spec:
       - name: mariadb-volume
         persistentVolumeClaim:
           claimName: mariadb-local-pvc
-#      imagePullSecrets:
-#      - name: bluesky-secret
