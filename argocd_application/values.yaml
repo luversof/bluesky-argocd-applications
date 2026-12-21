@@ -30,9 +30,6 @@ bluesky:
     buildInfo: bluesky-cloud
   - name: bluesky-boot-preview
     buildInfo: bluesky-cloud
-  - name: bluesky-api-blog
-    buildInfo: bluesky-project
-    envs: [home]
   - name: bluesky-api-board
     buildInfo: bluesky-project
   - name: bluesky-api-bookkeeping
