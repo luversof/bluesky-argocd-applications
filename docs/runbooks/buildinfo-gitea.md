@@ -24,7 +24,7 @@ Jenkins "update argocd manifest" job 이 이미지 buildNumber 를 develop 에 �
 - 왜 같은 GitHub repo 의 다른 브랜치가 아닌가: ArgoCD(3.6.2 확인)는 한 앱 안에서 같은 repo 를 다른 revision 으로 `$ref` 참조하지 못한다
   (`cannot reference a different revision of the same repository`). URL 표기를 바꿔도 정규화돼서 막힌다.
 
-두 PC 모두 2026-12-10 에 1~4 를 마쳤다. 새로 구성하는 PC(Rancher Desktop 초기화 포함)는 다시 해야 한다.
+두 PC 모두 2026-12-10 에 1~4 를 마쳤다. 새로 구성하는 PC는 다시 해야 한다. Rancher Desktop 을 초기화했을 때의 전체 순서는 `rancher-desktop-reset.md` 에 있다.
 
 **1~4 를 하기 전의 PC 는 bluesky 앱이 `Unknown` 이 되어 배포가 멈춘다** (떠 있는 pod 는 그대로).
 
