@@ -78,7 +78,7 @@ Jenkins 관리 > Credentials > System > Global credentials > Add Credentials
    ```
 4. 주석은 ASCII 로 쓴다. config.xml 을 API 로 올리면 한글이 깨져 500 오류가 난다.
 
-API 로 바꿀 때: `config.xml` GET → 위 두 곳 치환 → 같은 세션 쿠키로 `/crumbIssuer/api/json` 의 crumb 헤더를 붙여 `config.xml` POST.
+API 로 바꿀 때: `config.xml` GET → 위 두 곳 치환 → `config.xml` POST. 익명은 403 이므로(`local-only-access.md`) Jenkins 관리자 계정의 API token 으로 `curl -u <계정>:<token>` 을 쓴다. 이때 crumb 는 필요 없다.
 
 ## 4. repo 첫 내용 (seed)
 

@@ -51,6 +51,9 @@ VM 의 `/etc/docker/daemon.json` 에 아래 항목을 더하고(`rdctl shell sh 
 
 새 PC 라면 Windows hosts 에 `*.bluesky.local` 이름들도 `127.0.0.1` 로 넣는다.
 
+Rancher Desktop 을 새로 설치했다면 방화벽 허용 규칙이 다시 생겼을 수 있다. `local-only-access.md` 의 1 을 한다.
+새 PC 라면 Jenkins 가 뜬 뒤 2 도 한다.
+
 ### 2. ArgoCD 를 설치한다
 
 `bluesky-kubernetes` repo 의 `argocd` 폴더에서 실행한다(파일을 상대 경로로 읽는다).

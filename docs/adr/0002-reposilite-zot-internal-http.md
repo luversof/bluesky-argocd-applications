@@ -15,6 +15,7 @@ Nexus를 Reposilite(Maven)와 zot(Docker registry)으로 바꿨다. 둘 다 HTTP
 Rancher Desktop VM의 `/etc/docker/daemon.json` `insecure-registries`에 `zot.bluesky.local:5000`이 등록되어 있다.
 
 모든 서비스는 개발자 PC 한 대의 Rancher Desktop 안에서만 돌고, 이 PC 밖으로 노출되지 않는다.
+이 전제는 Rancher Desktop 이 만드는 Windows 방화벽 허용 규칙을 꺼야 성립한다(2026-12-22 확인). 절차: `docs/runbooks/local-only-access.md`.
 
 ## 결정
 
