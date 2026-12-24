@@ -5,7 +5,8 @@ kind: CronJob
 metadata:
   name: mssql-backup
 spec:
-  schedule: "0 18 * * *"
+  schedule: "0 3 * * *"
+  timeZone: Asia/Seoul
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 1

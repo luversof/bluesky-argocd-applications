@@ -6,7 +6,8 @@ kind: CronJob
 metadata:
   name: reposilite-backup
 spec:
-  schedule: "30 18 * * *"
+  schedule: "30 3 * * *"
+  timeZone: Asia/Seoul
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 1

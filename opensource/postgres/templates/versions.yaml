@@ -117,7 +117,8 @@ kind: CronJob
 metadata:
   name: postgres-{{ .major }}-backup
 spec:
-  schedule: "10 18 * * *"
+  schedule: "10 3 * * *"
+  timeZone: Asia/Seoul
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 1
