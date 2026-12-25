@@ -16,6 +16,7 @@ bluesky-project:
   #  - PoB 계산에 필요한 luajit 과 lua-utf8 모듈은 아래 command 의 apk 가 앱 컨테이너에 설치한다
   #  - PoB 소스는 hostPath(.poe-gamedata/poe1/work/pob-src)에 있지만 /mnt/c(9p)는 소파일 다량 읽기가 느려
   #    워커 기동이 수십 초씩 걸리므로 initContainer 가 emptyDir 로 1회 복사해 로컬 디스크 속도로 읽게 한다(.git 제외)
+  #  - 그림(png · jpg · tga · zst)과 윈도 dll 은 계산에 안 쓰여 뺀다. 1.8GB 를 다 옮기면 기동이 2분 늦어진다(빼면 20초 안팎)
   #  - 새 PC 처럼 소스가 아직 없으면 빈 폴더로 띄운다. 소스는 이 앱의 '데이터 갱신' 이 받는다
   # 게임 데이터(JSON/icons)는 Windows 호스트의 ~/.poe-gamedata 를 hostPath 로 직접 마운트(Rancher Desktop/WSL2 = /mnt/c).
   initContainers:
@@ -25,10 +26,11 @@ bluesky-project:
         - sh
         - -c
         - |
-          set -eu -o pipefail
+          set -euf -o pipefail
+          skip='--exclude=.git --exclude=*.png --exclude=*.jpg --exclude=*.tga --exclude=*.zst --exclude=*.dll'
           copy() {
             rm -rf "$2" && mkdir -p "$2"
-            if [ -d "$1" ]; then tar -C "$1" --exclude=.git -cf - . | tar -C "$2" -xf -; fi
+            if [ -d "$1" ]; then tar -C "$1" $skip -cf - . | tar -C "$2" -xf -; fi
           }
           copy /host-data/poe1/work/pob-src /rt/pob-src
           copy /host-data/poe2/work/pob2-src /rt/pob2-src
