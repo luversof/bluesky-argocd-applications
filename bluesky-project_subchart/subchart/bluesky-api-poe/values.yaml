@@ -5,11 +5,13 @@ bluesky-project:
   service:
     port: 30135
     nodePort: 30135
-  # 엔진(luajit)과 데이터 갱신(node)이 같은 컨테이너에서 돌아 다른 앱보다 많이 쓴다(15일 최대 2.3Gi, 2026-12)
+  # 엔진(luajit)과 데이터 갱신(node)이 같은 컨테이너에서 돌아 다른 앱보다 많이 쓴다.
+  # 업그레이드 가이드가 엔진을 여러 개 나란히 띄운다: 하나에 PoE1 450MB · PoE2 850MB(2026-12-25 실측).
+  # 앱이 이 상한에서 힙을 뺀 만큼만 띄우므로(PobMemory) 줄이면 죽지는 않고 가이드가 느려진다
   resources:
     limits:
-      memory: 6Gi
-  maxRAMPercentage: 25
+      memory: 8Gi
+  maxRAMPercentage: 20
 
   # ── PoE 엔진 런타임 구성 (별도 base 이미지 없음 — 전부 여기서 관리) ─────────────
   # 앱 이미지는 다른 서비스와 동일한 표준 jib 이미지(temurin-alpine + jar + tools/poe-pob).
